@@ -1,0 +1,385 @@
+/* ===== CONTAINER DE ALUMNOS ===== */
+.alumnos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 28px;
+    padding: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    min-height: 100vh;
+}
+
+/* ===== TARJETA PRINCIPAL DEL ALUMNO ===== */
+.alumno-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+/* Efecto de brillo decorativo */
+.alumno-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+            transparent,
+            rgba(102, 126, 234, 0.05),
+            transparent);
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+}
+
+.alumno-card:hover::before {
+    transform: translateX(100%) rotate(45deg);
+}
+
+.alumno-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow:
+        0 20px 60px rgba(102, 126, 234, 0.2),
+        0 0 0 1px rgba(102, 126, 234, 0.3) inset;
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+/* ===== ENCABEZADO DE LA CARD ===== */
+.alumno-card h2 {
+    margin: 0 0 16px 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2d3748;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    position: relative;
+}
+
+/* Línea decorativa bajo el nombre */
+.alumno-card h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.alumno-card:hover h2::after {
+    width: 100%;
+}
+
+/* ===== EMAIL DEL ALUMNO ===== */
+.alumno-card p {
+    margin: 12px 0;
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.6;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Icono decorativo para email */
+.alumno-card p:first-of-type::before {
+    content: '✉';
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
+/* ===== ESTADOS DE PRESENCIA ===== */
+.presente,
+.ausente {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    margin: 16px 0;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Estado Presente */
+.presente {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    box-shadow:
+        0 4px 15px rgba(16, 185, 129, 0.3),
+        0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.presente::before {
+    content: '✓';
+    font-size: 1.1rem;
+    font-weight: bold;
+    animation: checkBounce 0.6s ease;
+}
+
+/* Estado Ausente */
+.ausente {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    box-shadow:
+        0 4px 15px rgba(239, 68, 68, 0.3),
+        0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.ausente::before {
+    content: '✕';
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Efecto hover en estados */
+.presente:hover,
+.ausente:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 6px 20px rgba(16, 185, 129, 0.4),
+        0 0 0 6px rgba(16, 185, 129, 0.15);
+}
+
+.ausente:hover {
+    box-shadow:
+        0 6px 20px rgba(239, 68, 68, 0.4),
+        0 0 0 6px rgba(239, 68, 68, 0.15);
+}
+
+/* ===== BOTÓN DE CAMBIO DE ESTADO ===== */
+.alumno-card button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-top: 20px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de onda en el botón */
+.alumno-card button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.alumno-card button:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.alumno-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.alumno-card button:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes checkBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(0.8);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    75% {
+        transform: scale(0.9);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alumno-card {
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+/* Delay escalonado para múltiples cards */
+.alumno-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.alumno-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.alumno-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.alumno-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.alumno-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.alumno-card:nth-child(n+6) {
+    animation-delay: 0.6s;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .alumnos {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+
+    .alumno-card {
+        padding: 24px;
+    }
+
+    .alumno-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .alumno-card button {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+    }
+
+    .presente,
+    .ausente {
+        font-size: 0.85rem;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .alumnos {
+        padding: 16px 12px;
+    }
+
+    .alumno-card {
+        padding: 20px;
+    }
+
+    .alumno-card h2 {
+        font-size: 1.25rem;
+    }
+}
+
+/* ===== MODO OSCURO ===== */
+@media (prefers-color-scheme: dark) {
+    .alumnos {
+        background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    }
+
+    .alumno-card {
+        background: rgba(45, 55, 72, 0.95);
+        border-color: rgba(102, 126, 234, 0.2);
+    }
+
+    .alumno-card h2 {
+        color: #e2e8f0;
+    }
+
+    .alumno-card p {
+        color: #a0aec0;
+    }
+
+    .alumno-card:hover {
+        box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(102, 126, 234, 0.4) inset;
+    }
+}
+
+/* ===== ESTADOS DE CARGA ===== */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.alumno-card.loading {
+    background: linear-gradient(90deg,
+            #f0f0f0 0%,
+            #f8f8f8 50%,
+            #f0f0f0 100%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+
+    .alumno-card,
+    .alumno-card::before,
+    .alumno-card button::after,
+    .presente::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.alumno-card button:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 3px;
+}
